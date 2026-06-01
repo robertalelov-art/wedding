@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Приглашение — Роберт и Мария</title>
+
+<!-- Адаптация под мессенджеры -->
+<meta property="og:title" content="Приглашение — Роберт и Мария">
+<meta property="og:description" content="22 августа 2026 года. Мы будем рады видеть вас на нашем торжестве.">
+<meta property="og:image" content="photo1.jpg">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500&family=Montserrat:wght@300;400&display=swap');
+
+body {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    background: #000;
+    color: #fff;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* Слайд-шоу фона */
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background-size: cover;
+    background-position: center;
+    animation: slideshow 20s infinite;
+    filter: brightness(0.85);
+}
+
+@keyframes slideshow {
+    0%   { background-image: url('photo1.jpg'); }
+    50%  { background-image: url('photo2.jpg'); }
+    100% { background-image: url('photo1.jpg'); }
+}
+
+.gold-frame {
+    position: fixed;
+    inset: 25px;
+    border: 1px solid rgba(212,175,55,0.55);
+    pointer-events: none;
+    z-index: 10;
+    box-shadow: 0 0 25px rgba(212,175,55,0.4);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: -2;
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    animation: fadeScreen 1.2s ease;
+}
+
+.monogram {
+    font-size: 100px;
+    font-weight: 300;
+    letter-spacing: 10px;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #d4af37, #f7e7a1, #d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 4s ease-in-out infinite alternate;
+}
+
+.names {
+    font-size: 62px;
+    font-weight: 300;
+    margin-bottom: 10px;
+    text-shadow: 0 0 25px rgba(255,255,255,0.4);
+    animation: typewriter 3s steps(40) 0.5s forwards;
+    opacity: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid rgba(255,255,255,0.6);
+}
+
+.date {
+    font-size: 26px;
+    opacity: 0;
+    animation: fadeIn 2.5s ease forwards 2.5s;
+    margin-bottom: 40px;
+}
+
+.scroll-btn {
+    padding: 14px 32px;
+    border: 1px solid #d4af37;
+    border-radius: 40px;
+    color: #f7e7a1;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+    opacity: 0;
+    animation: fadeIn 2s ease forwards 3.5s;
+}
+
+.scroll-btn:hover {
+    background: #d4af37;
+    color: #000;
+}
+
+h2 {
+    font-size: 42px;
+    font-weight: 300;
+    margin-bottom: 40px;
+    background: linear-gradient(90deg, #d4af37, #f7e7a1, #d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeIn 1.5s ease;
+}
+
+.glass {
+    background: rgba(255,255,255,0.08);
+    padding: 25px 35px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    animation: fadeIn 2s ease;
+}
+
+.label {
+    font-size: 18px;
+    opacity: 0.7;
+    margin-bottom: 5px;
+    font-family: "Montserrat", sans-serif;
+}
+
+.value {
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.final {
+    font-size: 38px;
+    font-weight: 300;
+    max-width: 700px;
+    line-height: 1.4;
+    animation: fadeIn 2s ease;
+}
+
+iframe {
+    border: none;
+    width: 90%;
+    height: 400px;
+    border-radius: 12px;
+    margin-top: 30px;
+}
+
+/* Кнопка музыки */
+#music-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 1px solid #d4af37;
+    background: rgba(0,0,0,0.6);
+    color: #f7e7a1;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 999;
+}
+
+@keyframes fadeIn {
+16:13
+from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeScreen {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px rgba(212,175,55,0.4); }
+    to { text-shadow: 0 0 25px rgba(247,231,161,0.8); }
+}
+
+@keyframes typewriter {
+    from { width: 0; opacity: 1; }
+    to { width: 100%; opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+<div class="gold-frame"></div>
+
+<!-- Кнопка включения музыки -->
+<button id="music-btn">Включить музыку</button>
+
+<!-- Музыка -->
+<audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.getElementById("music-btn").onclick = function() {
+    document.getElementById("bg-music").play();
+    this.style.display = "none";
+};
+</script>
+
+<section>
+    <div class="monogram">R & M</div>
+    <div class="names">Роберт & Мария</div>
+    <div class="date">22 августа 2026 года</div>
+    <a href="#details" class="scroll-btn">Подробнее</a>
+</section>
+
+<section id="details">
+    <h2>Детали торжества</h2>
+
+    <div class="glass">
+        <div class="label">Адрес ЗАГСа</div>
+        <div class="value">Кисловодский ЗАГС, ул. Карла Маркса, 12</div>
+    </div>
+
+    <div class="glass">
+        <div class="label">Место проведения</div>
+        <div class="value">Ресторан «Инжир»</div>
+    </div>
+
+    <div class="glass">
+        <div class="label">Время сбора гостей</div>
+        <div class="value">17:00</div>
+    </div>
+
+    <div class="glass">
+        <div class="label">Подарки</div>
+        <div class="value">Дорогие гости, вместо цветов возьмите с собой алкоголь — это будет лучшим подарком!</div>
+    </div>
+
+    <iframe src="https://www.google.com/maps?q=ресторан+Инжир+Кисловодск&output=embed"></iframe>
+</section>
+
+<section>
+    <div class="final">
+        Мы будем счастливы разделить этот особенный день вместе с вами.  
+        <br><br>
+        С любовью,  
+        <br>
+        <span style="font-size: 42px; background: linear-gradient(90deg,#d4af37,#f7e7a1,#d4af37); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+            Роберт & Мария
+        </span>
+    </div>
+</section>
+
+</body>
+</html>
+
+this.style
+porkbun.com | parked domain
+this.style has been registered at Porkbun but the owner has not put up a site yet. Visit again soon to see what amazing website they decide to build.
